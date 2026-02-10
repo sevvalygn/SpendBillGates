@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spend Bill Gates' Money</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    .navbar {
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      padding: 0.75rem 1.5rem;
+      margin-bottom: 0;
+    }
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: #111;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    .navbar-brand:hover { color: #333; }
+    .discover-wrap {
+      position: relative;
+    }
+    .discover-btn {
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+      color: #555;
+      cursor: pointer;
+      padding: 0.4rem 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .discover-btn:hover { color: #111; }
+    .discover-btn::after {
+      content: '';
+      border: 5px solid transparent;
+      border-top-color: currentColor;
+      margin-left: 0.2rem;
+    }
+    .discover-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 0.25rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      min-width: 220px;
+      padding: 0.5rem 0;
+      z-index: 100;
+      display: none;
+    }
+    .discover-wrap:hover .discover-dropdown { display: block; }
+    .discover-dropdown a {
+      display: block;
+      padding: 0.5rem 1rem;
+      color: #333;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .discover-dropdown a:hover {
+      background: #f0f0f0;
+    }
+    .main-wrap { padding: 0 1rem 2rem; }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-top: 1rem;
+    }
+    .bill-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 0.25rem;
+      border: 4px solid #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    .bakiye {
+      font-size: clamp(1.85rem, 5vw, 2.6rem);
+      font-weight: 700;
+      color: #0d5c0d;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.35rem 0;
+      line-height: 1.2;
+    }
+    .header h1 {
+      font-size: 1.35rem;
+      margin: 0;
+      font-weight: 700;
+      color: #444;
+    }
+    .format-bakiye { font-variant-numeric: tabular-nums; }
+    .urunler-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.25rem;
+      max-width: 1280px;
+      margin: 0 auto 2rem;
+    }
+    .kart {
+      background: #fff;
+      border-radius: 12px;
+      padding: 0;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .kart:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+    .kart img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .kart .ad {
+      font-weight: 600;
+      margin: 0.5rem 0.25rem 0.25rem;
+      font-size: 0.9rem;
+      padding: 0 0.5rem;
+    }
+    .kart .fiyat {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+    .kart .butonlar {
+      display: flex;
+      gap: 0.35rem;
+      justify-content: center;
+      padding: 0 0.5rem 1rem;
+      flex-wrap: wrap;
+    }
+    .kart button {
+      padding: 0.5rem 0.75rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .btn-sell {
+      background: #e5e5e5;
+      color: #333;
+    }
+    .btn-sell:hover:not(:disabled) { background: #d4d4d4; }
+    .btn-sell:disabled {
+      background: #eee;
+      color: #999;
+      cursor: not-allowed;
+    }
+    .btn-buy {
+      background: #4a6b52;
+      color: #fff;
+    }
+    .btn-buy:hover:not(:disabled) { background: #3d5a44; }
+    .btn-buy:disabled {
+      background: #b0b0b0;
+      color: #888;
+      cursor: not-allowed;
+    }
+    .alt-liste {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 0 auto 2rem;
+      max-width: 1200px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .alt-liste h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      color: #111;
+    }
+    .alt-liste ul { list-style: none; padding: 0; margin: 0; }
+    .alt-liste li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .alt-liste li:last-child { border-bottom: none; }
+    #bos-mesaj { color: #888; margin: 0; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-brand">Spend Bill Gates' Money</a>
+      <div class="discover-wrap">
+        <button type="button" class="discover-btn" aria-expanded="false">Discover more</button>
+        <div class="discover-dropdown">
+          <a href="#">Video Games</a>
+          <a href="#">Gaming</a>
+          <a href="#">Video Game</a>
+          <a href="#">Mobile Apps & Add-Ons</a>
+          <a href="#">Charity & Philanthropy</a>
+          <a href="#">Games</a>
+          <a href="#">Game</a>
+          <a href="#">Computer & Video Games</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-wrap">
+  <header class="header">
+    <img src="https://neal.fun/spend/billgates.jpg" alt="Bill Gates" class="bill-photo">
+    <p class="bakiye format-bakiye" id="bakiye">$100,000,000,000</p>
+    <h1>Spend Bill Gates' Money</h1>
+  </header>
+
+  <section class="urunler-grid" id="urunler"></section>
+
+  <section class="alt-liste">
+    <h2>Satın alınan ürünler</h2>
+    <ul id="satin-alinan-liste"></ul>
+    <p id="bos-mesaj">Henüz ürün alınmadı.</p>
+  </section>
+  </div>
+
+  <script>
+    const BASLANGIC_BAKIYE = 100_000_000_000;
+    const IMG_BASE = 'https://neal.fun/spend/images/';
+
+    const URUNLER = [
+      { id: 1, ad: 'Big Mac', fiyat: 2, img: 'big-mac.jpg' },
+      { id: 2, ad: 'Flip Flops', fiyat: 3, img: 'flip-flops.jpg' },
+      { id: 3, ad: 'Coca-Cola Pack', fiyat: 5, img: 'coca-cola-pack.jpg' },
+      { id: 4, ad: 'Movie Ticket', fiyat: 12, img: 'movie-ticket.jpg' },
+      { id: 5, ad: 'Book', fiyat: 15, img: 'book.jpg' },
+      { id: 6, ad: 'Lobster Dinner', fiyat: 45, img: 'lobster-dinner.jpg' },
+      { id: 7, ad: 'Video Game', fiyat: 60, img: 'video-game.jpg' },
+      { id: 8, ad: 'Amazon Echo', fiyat: 99, img: 'amazon-echo.jpg' },
+      { id: 9, ad: 'Year of Netflix', fiyat: 100, img: 'year-of-netflix.jpg' },
+      { id: 10, ad: 'Air Jordans', fiyat: 125, img: 'air-jordans.jpg' },
+      { id: 11, ad: 'Airpods', fiyat: 199, img: 'airpods.jpg' },
+      { id: 12, ad: 'Gaming Console', fiyat: 299, img: 'gaming-console.jpg' },
+      { id: 13, ad: 'Drone', fiyat: 350, img: 'drone.jpg' },
+      { id: 14, ad: 'Smartphone', fiyat: 699, img: 'smartphone.jpg' },
+      { id: 15, ad: 'Bike', fiyat: 800, img: 'bike.jpg' },
+      { id: 16, ad: 'Kitten', fiyat: 1500, img: 'kitten.jpg' },
+      { id: 17, ad: 'Puppy', fiyat: 1500, img: 'puppy.jpg' },
+      { id: 18, ad: 'Auto Rickshaw', fiyat: 2300, img: 'auto-rickshaw.jpg' },
+      { id: 19, ad: 'Horse', fiyat: 2500, img: 'horse.jpg' },
+      { id: 20, ad: 'Acre of Farmland', fiyat: 3000, img: 'acre-of-farmland.jpg' },
+      { id: 21, ad: 'Designer Handbag', fiyat: 5500, img: 'designer-handbag.jpg' },
+      { id: 22, ad: 'Hot Tub', fiyat: 6000, img: 'hot-tub.jpg' },
+      { id: 23, ad: 'Luxury Wine', fiyat: 7000, img: 'luxury-wine.jpg' },
+      { id: 24, ad: 'Diamond Ring', fiyat: 10000, img: 'diamond-ring.jpg' },
+      { id: 25, ad: 'Jet Ski', fiyat: 12000, img: 'jet-ski.jpg' },
+      { id: 26, ad: 'Rolex', fiyat: 15000, img: 'rolex.jpg' },
+      { id: 27, ad: 'Ford F-150', fiyat: 30000, img: 'ford-f-150.jpg' },
+      { id: 28, ad: 'Tesla', fiyat: 75000, img: 'tesla.jpg' },
+      { id: 29, ad: 'Monster Truck', fiyat: 150000, img: 'monster-truck.jpg' },
+      { id: 30, ad: 'Ferrari', fiyat: 250000, img: 'ferrari.jpg' },
+      { id: 31, ad: 'Single Family Home', fiyat: 300000, img: 'single-family-home.jpg' },
+      { id: 32, ad: 'Gold Bar', fiyat: 700000, img: 'gold-bar.jpg' },
+      { id: 33, ad: 'McDonalds Franchise', fiyat: 1500000, img: 'mcdonalds-franchise.jpg' },
+      { id: 34, ad: 'Superbowl Ad', fiyat: 5250000, img: 'superbowl-ad.jpg' },
+      { id: 35, ad: 'Yacht', fiyat: 7500000, img: 'yacht.jpg' },
+      { id: 36, ad: 'M1 Abrams', fiyat: 8000000, img: 'm1-abrams.jpg' },
+      { id: 37, ad: 'Formula 1 Car', fiyat: 15000000, img: 'formula-1-car.jpg' },
+      { id: 38, ad: 'Apache Helicopter', fiyat: 31000000, img: 'apache-helicopter.jpg' },
+      { id: 39, ad: 'Mansion', fiyat: 45000000, img: 'mansion.jpg' },
+      { id: 40, ad: 'Make a Movie', fiyat: 100000000, img: 'make-a-movie.jpg' },
+      { id: 41, ad: 'Boeing 747', fiyat: 148000000, img: 'boeing-747.jpg' },
+      { id: 42, ad: 'Mona Lisa', fiyat: 780000000, img: 'mona-lisa.jpg' },
+      { id: 43, ad: 'Skyscraper', fiyat: 850000000, img: 'skyscraper.jpg' },
+      { id: 44, ad: 'Cruise Ship', fiyat: 930000000, img: 'cruise-ship.jpg' },
+      { id: 45, ad: 'NBA Team', fiyat: 2120000000, img: 'nba-team.jpg' }
+    ];
+
+    let bakiye = BASLANGIC_BAKIYE;
+    const purchases = {};
+
+    function formatDolar(n) {
+      return '$' + n.toLocaleString('en-US');
+    }
+
+    function getAdet(urunId) {
+      return purchases[urunId] || 0;
+    }
+
+    function buy(urunId) {
+      var u = URUNLER.find(function(x) { return x.id === urunId; });
+      if (!u || u.fiyat > bakiye) return;
+      bakiye -= u.fiyat;
+      purchases[urunId] = getAdet(urunId) + 1;
+      bakiyeGuncelle();
+    }
+
+    function sell(urunId) {
+      var adet = getAdet(urunId);
+      if (adet <= 0) return;
+      var u = URUNLER.find(function(x) { return x.id === urunId; });
+      if (!u) return;
+      bakiye += u.fiyat;
+      purchases[urunId] = adet - 1;
+      bakiyeGuncelle();
+    }
+
+    function bakiyeGuncelle() {
+      document.getElementById('bakiye').textContent = formatDolar(bakiye);
+      kartlariGuncelle();
+      altListeyiGuncelle();
+    }
+
+    function kartlariGuncelle() {
+      var container = document.getElementById('urunler');
+      container.innerHTML = URUNLER.map(function(u) {
+        var adet = getAdet(u.id);
+        var buyDisabled = u.fiyat > bakiye;
+        var sellDisabled = adet === 0;
+        var imgUrl = IMG_BASE + u.img;
+        return '<div class="kart" data-id="' + u.id + '">' +
+          '<img src="' + imgUrl + '" alt="' + u.ad + '" onerror="this.style.background=\'#eee\';this.style.minHeight=\'220px\'">' +
+          '<div class="ad">' + u.ad + '</div>' +
+          '<div class="fiyat">' + formatDolar(u.fiyat) + '</div>' +
+          '<div class="butonlar">' +
+          '<button class="btn-sell" ' + (sellDisabled ? 'disabled' : '') + ' onclick="sell(' + u.id + ')">Sell</button>' +
+          '<button class="btn-buy" ' + (buyDisabled ? 'disabled' : '') + ' onclick="buy(' + u.id + ')">Buy</button>' +
+          '</div></div>';
+      }).join('');
+    }
+
+    function altListeyiGuncelle() {
+      var items = URUNLER.filter(function(u) { return getAdet(u.id) > 0; }).map(function(u) {
+        var adet = getAdet(u.id);
+        return { ad: u.ad, adet: adet, toplam: u.fiyat * adet };
+      });
+      var listEl = document.getElementById('satin-alinan-liste');
+      var bosEl = document.getElementById('bos-mesaj');
+      if (items.length === 0) {
+        listEl.innerHTML = '';
+        bosEl.style.display = 'block';
+        return;
+      }
+      bosEl.style.display = 'none';
+      listEl.innerHTML = items.map(function(i) {
+        return '<li><span>' + i.ad + ' × ' + i.adet + '</span><span>' + formatDolar(i.toplam) + '</span></li>';
+      }).join('');
+    }
+
+    bakiyeGuncelle();
+  </script>
+</body>
+</html>
